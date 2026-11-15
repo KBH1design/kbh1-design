@@ -1,0 +1,157 @@
+/* ==========================================================================
+   KBH1 DESIGN — Links page
+   Everything else comes unchanged from the website (tokens → compositions).
+   This layer adds only what the front page doesn't have: the Signal action,
+   the stencil headline block and the links block (buttons + portrait).
+   Mobile master: KBH1 Design – Mobile – Links Page (390 × 3255).
+   Tablet and desktop are derived with the website's own rules:
+     48–63.99em  the mobile column, with tablet space
+     from 64em   headline: one word in each corner of the screen;
+                 links: buttons stacked on the left, portrait bottom right;
+                 My music: the front page's Outside the brief, full width
+   ========================================================================== */
+
+@layer tokens {
+  :root {
+    /* Signal — support colour, approved 13 Nov 2026 (Design Guide).
+       For the one action we want people to take. Ink text on it (5.2:1). */
+    --_color-signal-400: #ff6d40;
+    --_color-signal-500: #f24c1f;
+
+    --color-action-accent-bg:       var(--_color-signal-500);
+    --color-action-accent-bg-hover: var(--_color-signal-400);
+    --color-text-on-accent:         var(--color-text-on-paper);
+
+    /* Headline: Octin Spraypaint 72 / 72 on the 390 master. Stacked, it
+       never grows wider than its column: "CHARACTER" is 4.53em wide. */
+    --headline-measure:   4.6;
+    --text-headline-size: calc(72 / 390 * 100vw);
+    --frame-headline:     390 / 430;
+  }
+  @media (min-width: 48em) {
+    :root {
+      --text-headline-size: min(calc(72 / 390 * 100vw), (100vw - 2 * var(--space-page)) / var(--headline-measure));
+      --frame-headline: auto;
+    }
+  }
+  @media (min-width: 64em) {
+    :root {
+      /* Corners: the site's stencil size (174 @ 1920), one screen under
+         the header, as the front-page hero */
+      --text-headline-size: var(--text-stencil-size);
+      --frame-headline: 1920 / 972;
+    }
+  }
+}
+
+@layer links {
+  /* =============================== HEADLINE ============================= */
+  /* "CLEAR BRANDS. REAL CHARACTER" in the stencil face over the distressed
+     grain. Mobile: four lines, 430 tall below the header, cap 85 below the
+     top, as drawn. From 1024: a word in each corner, the front page's
+     stencil section ("Work that had to make sense"). */
+  .headline {
+    position: relative; display: flex; flex-direction: column; justify-content: center;
+    aspect-ratio: var(--frame-headline); overflow: hidden;
+    padding-inline: var(--space-page);
+    background: var(--color-bg); color: var(--color-display-on-texture);
+  }
+  .headline__bg { position: absolute; inset: 0; }
+  .headline__bg img { width: 100%; height: 100%; object-fit: cover; }
+  .headline__title {
+    position: relative;
+    display: flex; flex-direction: column;
+    gap: calc(1em * (1 - var(--metric-display-cap))); /* fallback */
+    gap: calc(1em - 1cap); /* solid pitch (72 on mobile), cap to cap */
+    font-size: var(--text-headline-size);
+    /* No text-transform: Octin's lowercase are alternate capitals, so the
+       sentence case as typed gives the varied, sprayed caps of the design. */
+  }
+  .headline__row { display: contents; }
+  /* text-box trims block containers, so trim each word (they are flex items) */
+  .headline__title { text-box: none; margin: 0; }
+  .headline__row > span { text-box: trim-both cap alphabetic; }
+  @supports not (text-box: trim-both cap alphabetic) {
+    .headline__row > span {
+      --_half-leading: calc((1lh - (var(--_asc) + var(--_desc)) * 1em) / 2);
+      margin-block-start: calc(-1 * (var(--_half-leading) + (var(--_asc) - var(--_cap)) * 1em));
+      margin-block-end:   calc(-1 * (var(--_half-leading) + var(--_desc) * 1em));
+    }
+  }
+  @media (min-width: 48em) {
+    .headline { padding-block: var(--space-stack-loose); }
+  }
+  @media (min-width: 64em) {
+    .headline { padding-block: var(--space-section); }
+    .headline__title { flex: 1; justify-content: space-between; gap: 0; }
+    .headline__row { display: flex; justify-content: space-between; align-items: baseline; }
+  }
+
+  /* =============================== LINKS ================================ */
+  /* Mobile and tablet: "My links", the buttons from the content line (as
+     My music: 80 below the cap on mobile, 105 on tablet), full width,
+     40 apart, the first in Signal; then the portrait, full bleed. */
+  .link-block {
+    display: flex; flex-direction: column;
+    padding: var(--space-section) var(--space-page) 0;
+    background: var(--color-bg); color: var(--color-fg);
+  }
+  .link-block__list { display: flex; flex-direction: column; gap: var(--space-stack); }
+  .link-block .portrait { margin-block-start: var(--space-section); }
+  .link-block .button { display: flex; }
+
+  .button--signal {
+    background: var(--color-action-accent-bg);
+    border-color: var(--color-action-accent-bg);
+    color: var(--color-text-on-accent);
+  }
+  .button--signal:hover {
+    background: var(--color-action-accent-bg-hover);
+    border-color: var(--color-action-accent-bg-hover);
+    color: var(--color-text-on-accent);
+  }
+
+  /* The halftone PNG is ink dots on transparency: it sits on paper, as on
+     the front page, even inside the ink links block. */
+  .portrait {
+    display: block; aspect-ratio: 1; object-fit: cover;
+    background: var(--color-surface-paper);
+    inline-size: calc(100% + 2 * var(--space-page)); max-inline-size: none;
+    margin-inline: calc(-1 * var(--space-page));
+  }
+  @media (min-width: 48em) and (max-width: 63.99em) {
+    .portrait { aspect-ratio: 4 / 3; object-position: 50% 30%; }
+  }
+
+  /* From 1024: the buttons stacked on the left, all as wide as the Signal
+     button. The portrait in the last three columns, as on the front page,
+     its foot level with the last button. */
+  @media (min-width: 64em) {
+    .link-block {
+      display: grid; align-items: end;
+      grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+      column-gap: var(--space-gutter);
+      padding-block-end: var(--space-section);
+    }
+    /* One column as wide as its widest button ("Book a 20-minute call"),
+       every button stretched to it */
+    /* "My links" on row 1; the buttons hang from the content line
+       (heading cap + 105), as in the front page's hanging sections */
+    .link-block { grid-template-rows: auto 1fr; row-gap: 0; }
+    .link-block__head { grid-column: 1 / -1; grid-row: 1; }
+    .link-block__list {
+      grid-row: 2; align-self: start;
+      grid-column: 1 / -4;
+      display: grid; grid-template-columns: max-content;
+      gap: var(--space-stack);
+    }
+    .link-block .button { display: flex; }
+    .link-block .portrait { grid-column: -4 / -1; grid-row: 2; align-self: end; inline-size: 100%; margin: 0; }
+  }
+
+  /* =============================== HEADER =============================== */
+  /* The headline is this page's tagline, so the header shows the logo only */
+  @media (min-width: 48em) {
+    .site-header__tagline { display: none; }
+  }
+}

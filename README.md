@@ -62,3 +62,7 @@ Tracking was calibrated by fitting browser word positions to InDesign's exported
 - `Book a 20-minute call`, LinkedIn, Instagram, Listen to LNX, See the visual work use `href="#"` — real URLs needed.
 - Client logos are 1.33× raster crops from a LinkedIn graphic; SVG logos would be sharper on retina.
 - Desktop line breaks match the guide exactly. On mobile a handful differ by a word, because InDesign's Paragraph Composer balances whole paragraphs; `text-wrap: pretty` is the browser's closest equivalent.
+
+## Links page (`/links/`)
+
+The link-in-bio page for social profiles, at `/links/`. It's developed in the private repo KBH1design/kbh1-links and copied here. It reuses this site's CSS and images unchanged and adds only `css/links.css` and `assets/img/headline-grain-m.jpg`. The page loads `css/kbh1.css` and then `css/links.css`. It's `noindex` and isn't in the menu. The Identity for Education button is commented out in `links/index.html` until `/uddannelse` is live.
